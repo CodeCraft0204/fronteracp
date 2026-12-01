@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arc from '../components/Arc.astro';
+---
+
+<BaseLayout title="Page not found">
+  <section class="relative flex min-h-[80svh] items-center overflow-hidden pt-32 pb-20">
+    <Arc class="absolute top-24 left-1/2 w-[1200px] max-w-none -translate-x-1/2 text-sage/70" />
+    <div class="container-x relative text-center">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="display-xl mx-auto mt-8 max-w-[12ch]">Off the <em class="font-normal text-teal-600">map.</em></h1>
+      <p class="body-copy mx-auto mt-8 max-w-md">The page you’re looking for has moved or no longer exists.</p>
+      <div class="mt-12 flex justify-center gap-4">
+        <a href="/" class="btn btn-primary">Back home <span class="arrow">→</span></a>
+        <a href="/portfolio" class="btn btn-outline">View portfolio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

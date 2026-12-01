@@ -1,0 +1,22 @@
+---
+interface Props {
+  index?: string;
+  label: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { index, label, tone = 'dark', class: cls } = Astro.props;
+---
+
+<p
+  class:list={[
+    'flex items-center gap-4 text-[11px] font-medium tracking-[0.3em] uppercase',
+    tone === 'dark' ? 'text-sage-700' : 'text-sage',
+    cls,
+  ]}
+  data-reveal
+>
+  {index && <span class:list={[tone === 'dark' ? 'text-teal' : 'text-ivory', 'font-semibold']}>{index}</span>}
+  <span class:list={['h-px w-10', tone === 'dark' ? 'bg-sage' : 'bg-ivory/30']}></span>
+  {label}
+</p>

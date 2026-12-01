@@ -1,0 +1,31 @@
+---
+import Arc from './Arc.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+const {
+  title = 'Let’s build what’s <em>next</em>, together.',
+  body = 'Whether you’re an investor, a tenant or a landowner with an opportunity, we’d welcome the conversation.',
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-stone py-28 lg:py-40">
+  <Arc class="absolute bottom-[-30%] left-1/2 w-[1400px] max-w-none -translate-x-1/2 text-sage" posts={false} />
+  <div class="container-x relative text-center">
+    <p class="eyebrow" data-reveal>Reach out to learn more</p>
+    <h2
+      class="display-lg mx-auto mt-8 max-w-[16ch] [&_em]:font-normal [&_em]:text-teal-600"
+      data-reveal
+      style="--reveal-delay:80ms"
+      set:html={title}
+    />
+    <p class="body-copy mx-auto mt-8 max-w-lg" data-reveal style="--reveal-delay:160ms">{body}</p>
+    <div class="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row" data-reveal style="--reveal-delay:240ms">
+      <a href="/contact" class="btn btn-primary">Start a conversation <span class="arrow">→</span></a>
+      <a href={site.phoneHref} class="btn btn-outline">{site.phone}</a>
+    </div>
+  </div>
+</section>

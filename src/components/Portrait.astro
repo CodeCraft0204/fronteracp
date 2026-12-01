@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { Leader } from '../data/leadership';
+import { initials } from '../data/leadership';
+
+interface Props {
+  leader: Leader;
+  class?: string;
+}
+const { leader, class: cls } = Astro.props;
+---
+
+<div class:list={['img-zoom relative aspect-[4/5] overflow-hidden bg-sage-100', cls]}>
+  {
+    leader.photo ? (
+      <Image
+        src={leader.photo}
+        alt={`Portrait of ${leader.name}, ${leader.title}`}
+        widths={[400, 606]}
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        class="h-full w-full object-cover object-top"
+      />
+    ) : (
+      <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-sage-100 via-stone to-sage-200">
+        <svg class="absolute inset-x-0 top-[18%] w-full text-sage" viewBox="0 0 400 120" fill="none" aria-hidden="true">
+          <path d="M-10 110C100 30 300 30 410 110" stroke="currentColor" />
+          <g stroke="currentColor">
+            <path d="M215 10v52M240 10v52M265 10v55M290 10v60" />
+          </g>
+        </svg>
+        <span class="font-display text-[7rem] leading-none font-light text-teal/80 italic">{initials(leader.name)}</span>
+        <span class="mt-6 text-[10px] font-semibold tracking-[0.3em] text-sage-700 uppercase">Portrait forthcoming</span>
+      </div>
+    )
+  }
+</div>

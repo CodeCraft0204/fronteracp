@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Frontera Capital Partners — design tokens
+   Brand: deep teal #193b40 + sage #b9c5c5 (from the existing site),
+   set on warm ivory for a light, quiet, high-end feel.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --color-ivory: #f8f6f1;
+  --color-paper: #fdfcf9;
+  --color-stone: #f0ece4;
+  --color-sand: #e3ddd2;
+  --color-ink: #13292d;
+  --color-teal: #193b40;
+  --color-teal-800: #1f474d;
+  --color-teal-600: #2f5f65;
+  --color-sage: #b9c5c5;
+  --color-sage-700: #5f7a7a;
+  --color-sage-500: #8aa0a0;
+  --color-sage-200: #dce4e3;
+  --color-sage-100: #ecf0ef;
+
+  --ease-luxe: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-kenburns: kenburns 14s var(--ease-luxe) forwards;
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink;
+    font-size: 15px;
+    line-height: 1.75;
+    font-feature-settings: "kern", "liga";
+  }
+  ::selection {
+    background: var(--color-teal);
+    color: var(--color-ivory);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-light text-teal;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 1.5px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16;
+  }
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium tracking-[0.3em] text-sage-700 uppercase;
+    line-height: 1.4;
+  }
+  .display-xl {
+    @apply font-display font-light text-teal;
+    font-size: clamp(3.25rem, 8.2vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  .display-lg {
+    @apply font-display font-light text-teal;
+    font-size: clamp(2.6rem, 5.4vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+  .display-md {
+    @apply font-display font-light text-teal;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+    line-height: 1.04;
+  }
+  .lede {
+    @apply font-display font-light text-teal;
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.3;
+  }
+  .body-copy {
+    @apply text-[15px] leading-[1.85] text-ink/75;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden px-7 py-4 text-[11px] font-semibold tracking-[0.24em] uppercase transition-colors duration-500;
+    transition-timing-function: var(--ease-luxe);
+  }
+  /* use together with .btn — e.g. class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-teal text-ivory hover:bg-ink;
+  }
+  .btn-outline {
+    @apply border border-teal/25 text-teal hover:border-teal hover:bg-teal hover:text-ivory;
+  }
+  .btn-light {
+    @apply bg-ivory text-teal hover:bg-white;
+  }
+  .btn-outline-light {
+    @apply border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-teal;
+  }
+  .btn .arrow,
+  .link-arrow .arrow {
+    @apply inline-block transition-transform duration-500;
+    transition-timing-function: var(--ease-luxe);
+  }
+  .btn:hover .arrow,
+  .link-arrow:hover .arrow,
+  .group:hover .link-arrow .arrow {
+    transform: translateX(5px);
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] text-teal uppercase;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease-luxe);
+  }
+  .link-underline:hover,
+  .group:hover .link-underline {
+    background-size: 100% 1px;
+  }
+
+  /* Image hover */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+  .img-zoom img {
+    transition: transform 1.6s var(--ease-luxe);
+  }
+  .group:hover .img-zoom img,
+  .img-zoom:hover img {
+    transform: scale(1.045);
+  }
+
+  .hairline {
+    @apply h-px w-full bg-sand;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 border border-teal/15 bg-paper/80 px-3 py-1.5 text-[10px] font-semibold tracking-[0.22em] text-teal uppercase backdrop-blur;
+  }
+}
+
+/* ── Scroll reveal ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 1.1s var(--ease-out-expo),
+      transform 1.3s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal="fade"] {
+    transform: none;
+  }
+  /* Mask reveal clips the CHILDREN, not the observed element itself —
+     a fully clipped target never reports as intersecting in Chrome. */
+  .js [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal="mask"] > :not(astro-island),
+  .js [data-reveal="mask"] > astro-island > * {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.4s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal="mask"].is-visible > :not(astro-island),
+  .js [data-reveal="mask"].is-visible > astro-island > * {
+    /* negative inset so overhanging children (e.g. caption cards) aren't clipped */
+    clip-path: inset(-25% -25% -25% -25%);
+  }
+}
+
+/* ── View transitions ──────────────────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-luxe);
+}

@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CorridorMap from '../components/CorridorMap.astro';
+import PartnersGrid from '../components/PartnersGrid.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { site, values } from '../data/site';
+import { leaders } from '../data/leadership';
+import buildImg from '../assets/services/construction-project-management.jpg';
+import sunset from '../assets/projects/round-mountain/sunset.jpg';
+---
+
+<BaseLayout
+  title="About Us"
+  description="Frontera Capital Partners creates highly targeted commercial real estate investment opportunities based on experience in cross-border logistics and corporate real estate services."
+  image={buildImg}
+>
+  <PageHero
+    eyebrow="About us"
+    title="A partner that invests <em>alongside you.</em>"
+    intro="We create highly targeted commercial real estate investment opportunities based on our experience in cross-border logistics and corporate real estate services."
+  />
+
+  <section class="pb-28 lg:pb-40">
+    <div class="container-x">
+      <div class="img-zoom aspect-[16/10] bg-stone lg:aspect-[21/9]" data-reveal="mask">
+        <Image
+          src={buildImg}
+          alt="Construction team silhouetted against a sunset beside a steel building frame"
+          widths={[800, 1200, 1800]}
+          sizes="(min-width: 1440px) 1312px, 100vw"
+          class="h-full w-full object-cover"
+          loading="eager"
+        />
+      </div>
+
+      <div class="mt-24 grid gap-16 lg:mt-32 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <SectionLabel index="01" label="Our story" />
+        </div>
+        <div class="space-y-8 lg:col-span-7 lg:col-start-6">
+          <p class="lede" data-reveal>
+            Since 2019, Frontera Capital Partners, combined with our proud partner
+            <a href={site.partner.url} target="_blank" rel="noopener" class="italic underline decoration-sage underline-offset-4 hover:decoration-teal">The Stone Group</a>,
+            has taken a boots-on-the-ground approach by personally investing in every deal we pursue.
+          </p>
+          <p class="body-copy" data-reveal style="--reveal-delay:100ms">
+            By leveraging more than six decades of combined experience across multiple asset classes, our leadership team
+            provides above-average returns for our investors while offering risk-mitigated capital placement
+            opportunities. Our transparent, unique approach sets us apart from other private equity firms.
+          </p>
+          <p class="body-copy" data-reveal style="--reveal-delay:160ms">
+            We acquire and build industrial, residential and commercial properties in key markets along the I-10 and
+            I-35 corridors, capitalizing on real estate trends driven by population, commerce and trade growth across
+            the Southwest.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core values -->
+  <section class="bg-paper py-28 lg:py-40">
+    <div class="container-x">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <SectionLabel index="02" label="Core values" />
+          <h2 class="display-lg mt-8" data-reveal>What sets Frontera <em class="font-normal text-teal-600">apart.</em></h2>
+        </div>
+        <p class="body-copy self-end lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-delay:120ms">
+          Frontera Capital Partners is governed by generations of standards and core values instilled in its leadership.
+          We strive to exceed expectations through anticipation over assumption, and live every day by these qualities.
+        </p>
+      </div>
+      <div class="mt-20 grid gap-px bg-sand md:grid-cols-3">
+        {
+          values.map((v, i) => (
+            <div class="group bg-paper py-12 md:px-10 md:first:pl-0" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <span class="font-display text-[1.25rem] text-sage-700 italic">{['I', 'II', 'III'][i]}</span>
+              <h3 class="mt-6 font-display text-[2.75rem] leading-none font-light text-teal">{v.title}</h3>
+              <p class="body-copy mt-6">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Where we invest -->
+  <section id="where-we-invest" class="scroll-mt-24 py-28 lg:py-40">
+    <div class="container-x grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionLabel index="03" label="Where we invest" />
+        <h2 class="display-md mt-8" data-reveal>Along the I-10 & I-35 <em class="font-normal text-teal-600">corridors.</em></h2>
+        <p class="body-copy mt-8" data-reveal style="--reveal-delay:100ms">
+          Headquartered in Austin, Texas, we focus on the Southwestern USA — where population growth, cross-border trade
+          and logistics demand converge.
+        </p>
+        <a href="/portfolio" class="link-arrow mt-10" data-reveal>
+          <span class="link-underline">View the portfolio</span> <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="lg:col-span-8">
+        <CorridorMap />
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership teaser -->
+  <section class="relative overflow-hidden bg-teal py-28 text-ivory lg:py-36">
+    <Image src={sunset} alt="" widths={[800, 1500]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity" />
+    <div class="container-x relative grid gap-12 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <SectionLabel index="04" label="Leadership" tone="light" />
+        <h2 class="display-lg mt-8 text-ivory" data-reveal>
+          Led by people with <em class="font-normal text-sage">skin in the game.</em>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-delay:120ms">
+        <ul class="divide-y divide-ivory/15 border-y border-ivory/15">
+          {
+            leaders.map((l) => (
+              <li class="flex items-baseline justify-between py-4">
+                <span class="font-display text-[1.6rem] font-light">{l.name}</span>
+                <span class="text-[10px] font-semibold tracking-[0.26em] text-sage uppercase">{l.role}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a href="/leadership" class="btn btn-light mt-10">Meet our leadership <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="py-28 lg:py-40">
+    <div class="container-x">
+      <div class="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+          <SectionLabel index="05" label="Our partners" />
+          <h2 class="display-md mt-8" data-reveal>Relationships built on <em class="font-normal text-teal-600">trust.</em></h2>
+        </div>
+      </div>
+      <PartnersGrid />
+    </div>
+  </section>
+
+  <CallToAction />
+</BaseLayout>

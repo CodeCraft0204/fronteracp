@@ -1,0 +1,144 @@
+---
+/**
+ * Schematic (not to scale) of the I-10 / I-35 corridors and Frontera's markets.
+ */
+const projectsAt = [
+  { x: 850, y: 378, label: 'Houston', sub: 'Wayforest · Hollister', lx: 850, ly: 418, anchor: 'middle' },
+  { x: 572, y: 262, label: 'Hill Country', sub: 'Round Mountain Reserve', lx: 552, ly: 238, anchor: 'end' },
+  { x: 690, y: 592, label: 'Rio Grande Valley', sub: 'Anaya · Trinity · Medtron', lx: 712, ly: 590, anchor: 'start' },
+  { x: 455, y: 640, label: 'Saltillo, MX', sub: 'Build-to-suit', lx: 435, ly: 638, anchor: 'end' },
+  { x: 92, y: 200, label: 'Phoenix Metro', sub: 'Stagecoach Village', lx: 92, ly: 240, anchor: 'start' },
+];
+const cities = [
+  { x: 660, y: 100, label: 'Dallas', lx: 680, ly: 105, anchor: 'start' },
+  { x: 330, y: 270, label: 'El Paso', lx: 330, ly: 245, anchor: 'middle' },
+  { x: 600, y: 400, label: 'San Antonio', lx: 582, ly: 425, anchor: 'end' },
+  { x: 535, y: 545, label: 'Laredo', lx: 517, ly: 550, anchor: 'end' },
+];
+---
+
+<div class="corridor-map -mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0" data-reveal="fade">
+  <svg viewBox="0 0 1000 700" class="h-auto w-full min-w-[720px]" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">Where Frontera invests</title>
+    <desc id="map-desc">
+      Schematic map of the I-10 and I-35 corridors showing Frontera Capital Partners’ headquarters in Austin and
+      projects in Houston, the Texas Hill Country, the Rio Grande Valley, Saltillo and the Phoenix metro.
+    </desc>
+
+    <!-- region labels -->
+    <g class="fill-sage-500 font-display italic" font-size="44" opacity="0.55">
+      <text x="760" y="215">Texas</text>
+      <text x="60" y="110">Arizona</text>
+      <text x="230" y="560">México</text>
+    </g>
+
+    <!-- border -->
+    <path
+      d="M330 290C380 340 420 420 470 470C500 500 520 530 535 548C580 575 640 590 720 605C745 610 765 616 790 622"
+      class="stroke-sage"
+      stroke-width="1.2"
+      stroke-dasharray="2 7"
+      stroke-linecap="round"
+      fill="none"></path>
+
+    <!-- spurs -->
+    <g class="stroke-teal/40" stroke-width="1.5" stroke-dasharray="6 6" fill="none">
+      <path d="M600 400C640 470 670 530 690 590"></path>
+      <path d="M535 545C510 580 480 612 455 640"></path>
+      <path d="M635 290C610 280 590 270 572 262"></path>
+    </g>
+
+    <!-- corridors -->
+    <g class="stroke-teal" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" pathLength="1" d="M92 200L200 262L330 270C430 282 510 380 600 400C690 410 770 392 850 378"></path>
+      <path class="draw" pathLength="1" d="M660 100C655 180 640 240 635 290C630 340 615 375 600 400C580 450 555 500 535 545"></path>
+    </g>
+
+    <!-- corridor badges -->
+    <g font-family="Montserrat Variable, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">
+      <rect x="208" y="222" width="54" height="28" rx="14" class="fill-teal"></rect>
+      <text x="235" y="241" text-anchor="middle" class="fill-ivory">I-10</text>
+      <rect x="664" y="176" width="54" height="28" rx="14" class="fill-teal"></rect>
+      <text x="691" y="195" text-anchor="middle" class="fill-ivory">I-35</text>
+    </g>
+
+    <!-- cities -->
+    <g font-family="Montserrat Variable, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4">
+      {
+        cities.map((c) => (
+          <g>
+            <circle cx={c.x} cy={c.y} r="5" class="fill-ivory stroke-teal" stroke-width="2" />
+            <text x={c.lx} y={c.ly} text-anchor={c.anchor} class="fill-ink/55 uppercase">
+              {c.label.toUpperCase()}
+            </text>
+          </g>
+        ))
+      }
+    </g>
+
+    <!-- HQ -->
+    <g>
+      <circle cx="635" cy="290" r="22" class="fill-teal/10"></circle>
+      <rect x="626" y="281" width="18" height="18" transform="rotate(45 635 290)" class="fill-teal"></rect>
+      <text
+        x="664"
+        y="288"
+        font-family="Montserrat Variable, sans-serif"
+        font-size="14"
+        font-weight="700"
+        letter-spacing="2.6"
+        class="fill-teal">AUSTIN</text
+      >
+      <text x="664" y="310" font-size="20" class="fill-sage-700 font-display italic">Headquarters</text>
+    </g>
+
+    <!-- project markets -->
+    {
+      projectsAt.map((p) => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="16" class="pulse fill-teal/15" />
+          <circle cx={p.x} cy={p.y} r="8" class="fill-teal" />
+          <circle cx={p.x} cy={p.y} r="3" class="fill-ivory" />
+          <text
+            x={p.lx}
+            y={p.ly}
+            text-anchor={p.anchor}
+            font-family="Montserrat Variable, sans-serif"
+            font-size="13"
+            font-weight="700"
+            letter-spacing="2.4"
+            class="fill-teal"
+          >
+            {p.label.toUpperCase()}
+          </text>
+          <text x={p.lx} y={p.ly + 22} text-anchor={p.anchor} font-size="20" class="fill-sage-700 font-display italic">
+            {p.sub}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <p class="mt-4 text-[11px] tracking-[0.16em] text-ink/40 uppercase">Schematic · not to scale</p>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .corridor-map .draw {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s;
+    }
+    :global(.js) .corridor-map:global(.is-visible) .draw {
+      stroke-dashoffset: 0;
+    }
+    .pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 3.2s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+  }
+</style>

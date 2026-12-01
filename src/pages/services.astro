@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import StatCounter from '../components/StatCounter.tsx';
+import CallToAction from '../components/CallToAction.astro';
+import { platform, services, stats } from '../data/site';
+import invest from '../assets/services/investment-management.jpg';
+---
+
+<BaseLayout
+  title="Services"
+  description="Investment management, private investment, brokerage & leasing, asset and property management, land development and construction project management."
+  image={invest}
+>
+  <PageHero
+    eyebrow="Services"
+    title="A full-service <em>investment platform.</em>"
+    intro="From the first underwriting model to the last lease renewal, our integrated platform covers every stage of the real estate lifecycle — so capital is protected and assets perform."
+  />
+
+  <!-- Services: sticky image + hover list -->
+  <section class="pb-28 lg:pb-40" data-services>
+    <div class="container-x">
+      <SectionLabel index="01" label="Our investment strategy" />
+      <div class="mt-14 grid gap-16 lg:grid-cols-12">
+        <div class="hidden lg:col-span-5 lg:block">
+          <div class="sticky top-32 aspect-[4/5] overflow-hidden bg-stone">
+            {
+              services.map((s, i) => (
+                <Image
+                  src={s.image}
+                  alt=""
+                  widths={[600, 900, 1200]}
+                  sizes="40vw"
+                  data-service-img={s.slug}
+                  class:list={[
+                    'absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[1200ms] ease-(--ease-luxe)',
+                    i === 0 ? 'scale-100 opacity-100' : 'scale-105 opacity-0',
+                  ]}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              ))
+            }
+          </div>
+        </div>
+
+        <ol class="lg:col-span-7">
+          {
+            services.map((s, i) => (
+              <li
+                data-service={s.slug}
+                tabindex="0"
+                class="group cursor-default border-t border-sand py-9 outline-none last:border-b"
+                data-reveal
+                style={`--reveal-delay:${Math.min(i, 3) * 60}ms`}
+              >
+                <div class="grid grid-cols-[3rem_1fr] gap-4 sm:grid-cols-[4.5rem_1fr]">
+                  <span class="pt-2 font-display text-[1.15rem] text-sage-700 italic">0{i + 1}</span>
+                  <div>
+                    <h3 class="font-display text-[2.1rem] leading-[1.05] font-light text-teal transition-all duration-700 ease-(--ease-luxe) group-hover:translate-x-2 group-hover:italic group-focus:translate-x-2 group-focus:italic group-data-[active]:translate-x-2 group-data-[active]:italic sm:text-[2.6rem]">
+                      {s.title}
+                    </h3>
+                    <p class="body-copy mt-4 max-w-xl">{s.body}</p>
+                    <div class="img-zoom mt-6 aspect-[16/10] lg:hidden">
+                      <Image src={s.image} alt="" widths={[480, 800]} sizes="100vw" class="h-full w-full object-cover" />
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track record -->
+  <section class="bg-teal py-28 text-ivory lg:py-36">
+    <div class="container-x">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+          <SectionLabel index="02" label="Track record & highlights" tone="light" />
+          <h2 class="display-lg mt-8 text-ivory" data-reveal>Experience you can <em class="font-normal text-sage">measure.</em></h2>
+        </div>
+      </div>
+      <dl class="mt-20 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          stats.map((s, i) => (
+            <div class="bg-teal py-10 pr-6 sm:even:pl-8 lg:not-first:pl-8" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <dd class="font-display text-[4rem] leading-none font-light text-ivory">
+                <StatCounter client:visible value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
+              </dd>
+              <dt class="mt-6 text-[11px] font-semibold tracking-[0.26em] text-sage uppercase">{s.label}</dt>
+              <p class="mt-3 text-[13px] leading-relaxed text-ivory/65">{s.detail}</p>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="py-28 lg:py-40">
+    <div class="container-x">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <SectionLabel index="03" label="Full-service platform" />
+          <h2 class="display-lg mt-8" data-reveal>One team, <em class="font-normal text-teal-600">end to end.</em></h2>
+        </div>
+        <p class="body-copy self-end lg:col-span-5 lg:col-start-8" data-reveal style="--reveal-delay:120ms">
+          We’re backed by a team of experienced professionals who handle everything from acquisition and leasing to
+          maintenance — helping our partners invest in the right real estate, and keeping it performing.
+        </p>
+      </div>
+      <div class="mt-20 grid gap-px bg-sand md:grid-cols-3">
+        {
+          platform.map((p, i) => (
+            <div class="bg-ivory py-12 md:px-10 md:first:pl-0" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <span class="font-display text-[1.25rem] text-sage-700 italic">0{i + 1}</span>
+              <h3 class="mt-6 font-display text-[2.25rem] leading-[1.05] font-light text-teal">{p.title}</h3>
+              <p class="body-copy mt-6">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</BaseLayout>
+
+<script>
+  function initServices() {
+    const root = document.querySelector('[data-services]');
+    if (!root) return;
+    const items = root.querySelectorAll<HTMLElement>('[data-service]');
+    const imgs = root.querySelectorAll<HTMLElement>('[data-service-img]');
+    const activate = (slug: string) => {
+      items.forEach((el) => el.toggleAttribute('data-active', el.dataset.service === slug));
+      imgs.forEach((img) => {
+        const on = img.dataset.serviceImg === slug;
+        img.classList.toggle('opacity-100', on);
+        img.classList.toggle('scale-100', on);
+        img.classList.toggle('opacity-0', !on);
+        img.classList.toggle('scale-105', !on);
+      });
+    };
+    items.forEach((el) => {
+      el.addEventListener('mouseenter', () => activate(el.dataset.service!));
+      el.addEventListener('focus', () => activate(el.dataset.service!));
+    });
+    // Scroll-driven activation on desktop
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && activate((e.target as HTMLElement).dataset.service!)),
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+    activate(items[0]?.dataset.service ?? '');
+  }
+  document.addEventListener('astro:page-load', initServices);
+</script>

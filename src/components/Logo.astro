@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import dark from '../assets/brand/logo-dark.png';
+import light from '../assets/brand/logo-light.png';
+
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+  eager?: boolean;
+}
+const { tone = 'dark', class: cls, eager = false } = Astro.props;
+---
+
+<Image
+  src={tone === 'dark' ? dark : light}
+  alt="Frontera Capital Partners"
+  class:list={['select-none', cls]}
+  widths={[160, 280, 388]}
+  sizes="160px"
+  loading={eager ? 'eager' : 'lazy'}
+  draggable="false"
+/>

@@ -1,0 +1,20 @@
+---
+/** The horizon arc + four posts from the Frontera mark, used as a quiet decorative motif. */
+interface Props {
+  class?: string;
+  posts?: boolean;
+}
+const { class: cls, posts = false } = Astro.props;
+---
+
+<svg class:list={['pointer-events-none', cls]} viewBox="0 0 1200 240" fill="none" aria-hidden="true">
+  <path d="M0 230C300 70 900 70 1200 230" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"
+  ></path>
+  {
+    posts && (
+      <g stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+        <path d="M640 30v98M700 30v100M760 30v105M820 30v114" />
+      </g>
+    )
+  }
+</svg>

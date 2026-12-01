@@ -1,0 +1,308 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlideshow from '../components/HeroSlideshow.tsx';
+import StatCounter from '../components/StatCounter.tsx';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import PartnersGrid from '../components/PartnersGrid.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Arc from '../components/Arc.astro';
+import { responsive } from '../lib/images';
+import { projects, featuredProject, getProject } from '../data/projects';
+import { leaders } from '../data/leadership';
+import { markets, pillars, site, stats } from '../data/site';
+import wfAerial from '../assets/projects/wayforest/aerial-night.jpg';
+
+const heroPicks = ['round-mountain-reserve', 'wayforest-industrial-park', 'stagecoach-village', 'medtron'];
+const slides = await Promise.all(
+  heroPicks.map(async (slug) => {
+    const p = getProject(slug)!;
+    const img = await responsive(p.cover, [640, 900, 1200, 1600]);
+    return {
+      ...img,
+      alt: p.coverAlt,
+      title: p.name,
+      meta: `${p.market} · ${p.city}, ${p.state}`,
+      href: `/portfolio/${p.slug}`,
+    };
+  }),
+);
+
+const selected = ['round-mountain-reserve', 'hollister', 'anaya'].map((s) => getProject(s)!);
+const wf = featuredProject;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.line1,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: 'US',
+  },
+  sameAs: [site.linkedin],
+};
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <!-- ───────────── HERO ───────────── -->
+  <section class="relative overflow-hidden pt-28 lg:pt-32">
+    <Arc class="absolute top-16 left-[-20%] w-[110%] max-w-none text-sage/60 lg:left-[-8%] lg:w-[70%]" />
+    <div class="container-x relative grid items-end gap-14 pb-20 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-12 lg:gap-10 lg:pb-24">
+      <div class="lg:col-span-6 lg:pb-10">
+        <p class="eyebrow flex items-center gap-4" data-reveal>
+          <span class="h-px w-10 bg-sage"></span> Real Estate Investment · Development · Asset Management
+        </p>
+        <h1 class="display-xl mt-10" data-reveal style="--reveal-delay:100ms">
+          Invested in <br class="hidden sm:block" />every deal <br /><em class="font-normal text-teal-600">we pursue.</em>
+        </h1>
+        <p class="body-copy mt-10 max-w-[34rem] text-[16px]" data-reveal style="--reveal-delay:200ms">
+          Frontera Capital Partners acquires, builds and manages industrial, residential and commercial real estate in
+          key markets along the I-10 and I-35 corridors — backed by more than six decades of combined experience.
+        </p>
+        <div class="mt-12 flex flex-wrap gap-4" data-reveal style="--reveal-delay:300ms">
+          <a href="/portfolio" class="btn btn-primary">Explore the portfolio <span class="arrow">→</span></a>
+          <a href="/about" class="btn btn-outline">Our approach</a>
+        </div>
+        <dl class="mt-16 grid max-w-md grid-cols-2 gap-8 border-t border-sand pt-8" data-reveal style="--reveal-delay:380ms">
+          <div>
+            <dt class="eyebrow">Headquarters</dt>
+            <dd class="mt-2 font-display text-[1.6rem] leading-tight font-light text-teal">{site.hq}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Partner since 2019</dt>
+            <dd class="mt-2 font-display text-[1.6rem] leading-tight font-light text-teal">{site.partner.name}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative aspect-[4/5] sm:aspect-[5/5] lg:col-span-6 lg:aspect-auto lg:h-[min(78svh,820px)]" data-reveal="mask">
+        <HeroSlideshow client:load slides={slides} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── MARKETS MARQUEE ───────────── -->
+  <div class="overflow-hidden border-y border-sand bg-paper py-6" aria-hidden="true">
+    <div class="animate-marquee flex w-max gap-12 whitespace-nowrap">
+      {
+        [...markets, ...markets].map((m) => (
+          <span class="flex items-center gap-12 font-display text-[1.75rem] font-light text-teal/80 italic">
+            {m}
+            <svg width="22" height="10" viewBox="0 0 22 10" class="text-sage">
+              <path d="M1 9C6 2 16 2 21 9" fill="none" stroke="currentColor" />
+            </svg>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- ───────────── STATEMENT + STATS ───────────── -->
+  <section class="py-28 lg:py-40">
+    <div class="container-x">
+      <SectionLabel index="01" label="Who we are" />
+      <div class="mt-12 grid gap-12 lg:grid-cols-12">
+        <p class="lede lg:col-span-9" data-reveal>
+          We create commercial real estate investment opportunities across multiple asset classes. Since 2019, Frontera
+          and our partner <span class="italic">The Stone Group</span> have taken a boots-on-the-ground approach —
+          <span class="text-teal-600 italic">personally investing in every deal we pursue.</span>
+        </p>
+        <div class="flex items-end lg:col-span-3 lg:justify-end" data-reveal style="--reveal-delay:120ms">
+          <a href="/about" class="link-arrow"><span class="link-underline">Our story</span> <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <dl class="mt-24 grid border-t border-sand sm:grid-cols-2 lg:grid-cols-4">
+        {
+          stats.map((s, i) => (
+            <div
+              class="border-b border-sand py-10 pr-6 sm:even:pl-8 lg:border-b-0 lg:border-l lg:not-first:pl-8 lg:first:border-l-0"
+              data-reveal
+              style={`--reveal-delay:${i * 90}ms`}
+            >
+              <dd class="font-display text-[3.75rem] leading-none font-light text-teal lg:text-[4.5rem]">
+                <StatCounter client:visible value={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
+              </dd>
+              <dt class="eyebrow mt-6 text-teal">{s.label}</dt>
+              <p class="mt-3 max-w-[16rem] text-[13px] leading-relaxed text-ink/60">{s.detail}</p>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────────── FEATURED: WAYFOREST ───────────── -->
+  <section class="bg-paper py-28 lg:py-36">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+        <div>
+          <SectionLabel index="02" label="Latest project" />
+          <h2 class="display-lg mt-8 max-w-[14ch]" data-reveal>
+            Wayforest <em class="font-normal text-teal-600">Industrial Park</em>
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" data-reveal>
+          <span class="chip">{wf.status}</span>
+          <span class="chip">For sale or lease</span>
+        </div>
+      </div>
+
+      <div class="relative mt-14">
+        <a href={`/portfolio/${wf.slug}`} class="group img-zoom block aspect-[4/3] bg-stone sm:aspect-[16/9] lg:aspect-[21/9]" data-reveal="mask">
+          <Image
+            src={wfAerial}
+            alt="Night aerial rendering of Wayforest Industrial Park’s eight buildings"
+            widths={[800, 1200, 1600]}
+            sizes="(min-width: 1440px) 1312px, 100vw"
+            class="h-full w-full object-cover"
+          />
+        </a>
+        <div
+          class="relative -mt-16 ml-auto w-[calc(100%-1.5rem)] bg-ivory p-8 shadow-[0_30px_80px_-40px_rgba(19,41,45,0.35)] sm:w-[480px] sm:p-10 lg:absolute lg:right-10 lg:-bottom-16 lg:mt-0"
+          data-reveal
+          style="--reveal-delay:200ms"
+        >
+          <p class="eyebrow">{wf.market} · Houston, Texas</p>
+          <p class="mt-4 font-display text-[1.6rem] leading-snug font-light text-teal">{wf.summary}</p>
+          <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-sand pt-6">
+            {
+              wf.facts.slice(0, 4).map((f) => (
+                <div>
+                  <dt class="text-[10px] font-semibold tracking-[0.24em] text-sage-700 uppercase">{f.label}</dt>
+                  <dd class="mt-1 text-[14px] text-ink">{f.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <div class="mt-8 flex flex-wrap items-center gap-6">
+            <a href={`/portfolio/${wf.slug}`} class="btn btn-primary">View project <span class="arrow">→</span></a>
+            <a href="https://wayforestindustrial.com" target="_blank" rel="noopener" class="link-arrow">
+              <span class="link-underline">Project site</span> ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <ul class="mt-24 grid gap-px bg-sand sm:grid-cols-2 lg:mt-32 lg:grid-cols-4">
+        {
+          wf.features!.map((f, i) => (
+            <li class="bg-paper py-8 pr-6 sm:even:pl-8 lg:not-first:pl-8" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <span class="font-display text-[1.1rem] text-sage-700 italic">0{i + 1}</span>
+              <p class="mt-3 font-display text-[1.5rem] leading-snug font-light text-teal">{f}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── APPROACH ───────────── -->
+  <section class="py-28 lg:py-40">
+    <div class="container-x grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionLabel index="03" label="Investing with Frontera" />
+        <h2 class="display-lg mt-8" data-reveal>Acquire. Build. <em class="font-normal text-teal-600">Manage.</em></h2>
+        <p class="body-copy mt-8 max-w-md" data-reveal style="--reveal-delay:100ms">
+          Our experience in cross-border logistics, property ownership, corporate real estate services and private
+          equity allows us to capitalize on evolving real estate trends driven by population, commerce and trade growth.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-2" data-reveal style="--reveal-delay:160ms">
+          {['Industrial', 'Residential', 'Commercial'].map((t) => <span class="chip">{t}</span>)}
+        </div>
+      </div>
+      <ol class="lg:col-span-6 lg:col-start-7">
+        {
+          pillars.map((p, i) => (
+            <li class="group grid grid-cols-[3.5rem_1fr] gap-4 border-t border-sand py-10 last:border-b sm:grid-cols-[5rem_1fr]" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <span class="font-display text-[1.25rem] text-sage-700 italic">0{i + 1}</span>
+              <div>
+                <h3 class="font-display text-[2.6rem] leading-none font-light text-teal transition-transform duration-700 ease-(--ease-luxe) group-hover:translate-x-2">
+                  {p.title}
+                </h3>
+                <p class="body-copy mt-4 max-w-lg">{p.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────────── PORTFOLIO SELECTION ───────────── -->
+  <section class="bg-stone py-28 lg:py-40">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <SectionLabel index="04" label="Portfolio" />
+          <h2 class="display-lg mt-8 max-w-[16ch]" data-reveal>
+            Real assets across the <em class="font-normal text-teal-600">Southwest.</em>
+          </h2>
+        </div>
+        <a href="/portfolio" class="btn btn-outline self-start lg:self-auto" data-reveal>
+          All {projects.length} projects <span class="arrow">→</span>
+        </a>
+      </div>
+      <div class="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {selected.map((p, i) => <ProjectCard project={p} delay={i * 100} class:list={[i === 1 && 'lg:mt-24']} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── LEADERSHIP (typographic — no portraits on the home page) ───────────── -->
+  <section class="py-28 lg:py-40">
+    <div class="container-x grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionLabel index="05" label="Leadership" />
+        <p class="lede mt-8" data-reveal>
+          Governed by generations of standards and the core values instilled in our leadership.
+        </p>
+        <a href="/leadership" class="link-arrow mt-10" data-reveal>
+          <span class="link-underline">Meet the team</span> <span class="arrow">→</span>
+        </a>
+      </div>
+      <ul class="lg:col-span-7 lg:col-start-6">
+        {
+          leaders.map((l, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <a
+                href={`/leadership#${l.slug}`}
+                class="group flex items-center justify-between gap-6 border-t border-sand py-8 transition-colors duration-500 last:border-b hover:border-teal"
+              >
+                <span>
+                  <span class="block font-display text-[2.4rem] leading-none font-light text-teal transition-all duration-700 ease-(--ease-luxe) group-hover:translate-x-2 group-hover:italic sm:text-[3.25rem]">
+                    {l.name}
+                  </span>
+                  <span class="eyebrow mt-3 block">{l.title}</span>
+                </span>
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-teal/20 text-teal transition-all duration-500 group-hover:border-teal group-hover:bg-teal group-hover:text-ivory">
+                  →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── PARTNERS ───────────── -->
+  <section class="pb-28 lg:pb-40">
+    <div class="container-x">
+      <div class="mb-12 flex items-end justify-between gap-8">
+        <SectionLabel index="06" label="Our partners" />
+      </div>
+      <PartnersGrid />
+    </div>
+  </section>
+
+  <CallToAction />
+</BaseLayout>

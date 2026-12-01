@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Portrait from '../components/Portrait.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { leaders } from '../data/leadership';
+import { values } from '../data/site';
+import michael from '../assets/leadership/michael-stone.jpg';
+---
+
+<BaseLayout
+  title="Leadership"
+  description="Meet the leadership of Frontera Capital Partners: Michael Stone (CEO), Greg Bland (COO) and Brandon Hatmaker (CMCO)."
+  image={michael}
+>
+  <PageHero
+    eyebrow="Leadership"
+    title="The people behind <em>every deal.</em>"
+    intro="Frontera Capital Partners is governed by generations of standards and core values instilled in its leadership. We strive to exceed expectations through anticipation over assumption — and we invest our own capital alongside our partners."
+  >
+    <nav aria-label="Leadership team" class="mt-16 flex flex-wrap gap-3" data-reveal style="--reveal-delay:260ms">
+      {
+        leaders.map((l) => (
+          <a href={`#${l.slug}`} class="chip transition-colors hover:bg-teal hover:text-ivory">
+            {l.name} <span class="text-sage-700">· {l.role}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </PageHero>
+
+  <section class="pb-28 lg:pb-40">
+    <div class="container-x space-y-28 lg:space-y-40">
+      {
+        leaders.map((l, i) => (
+          <article id={l.slug} class="grid scroll-mt-32 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div
+              class:list={['lg:col-span-5', i % 2 === 1 && 'lg:order-2 lg:col-start-8']}
+              data-reveal="mask"
+            >
+              <Portrait leader={l} />
+            </div>
+            <div class:list={['lg:col-span-6', i % 2 === 1 ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7']}>
+              <div class="flex items-center gap-4" data-reveal>
+                <span class="font-display text-[1.25rem] text-sage-700 italic">0{i + 1}</span>
+                <span class="h-px w-10 bg-sage" />
+                <span class="chip">{l.role}</span>
+              </div>
+              <h2 class="display-lg mt-8" data-reveal style="--reveal-delay:80ms">
+                {l.name.split(' ')[0]} <em class="font-normal text-teal-600">{l.name.split(' ').slice(1).join(' ')}</em>
+              </h2>
+              {
+                l.title !== l.role && (
+                  <p class="eyebrow mt-5" data-reveal style="--reveal-delay:120ms">
+                    {l.title}
+                  </p>
+                )
+              }
+              <div class="mt-10 space-y-5 border-t border-sand pt-10" data-reveal style="--reveal-delay:180ms">
+                {l.bio.map((para, j) => (
+                  <p class:list={[j === 0 ? 'font-display text-[1.6rem] leading-snug font-light text-teal' : 'body-copy']}>
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-teal py-28 text-ivory lg:py-36">
+    <div class="container-x">
+      <SectionLabel label="What guides us" tone="light" />
+      <div class="mt-14 grid gap-px bg-ivory/15 md:grid-cols-3">
+        {
+          values.map((v, i) => (
+            <div class="bg-teal py-10 md:px-10 md:first:pl-0" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <span class="font-display text-[1.25rem] text-sage italic">{['I', 'II', 'III'][i]}</span>
+              <h3 class="mt-4 font-display text-[2.4rem] font-light text-ivory">{v.title}</h3>
+              <p class="mt-4 text-[14px] leading-[1.8] text-ivory/70">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CallToAction title="Invest alongside <em>our team.</em>" />
+</BaseLayout>

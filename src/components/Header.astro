@@ -1,0 +1,86 @@
+---
+import { getImage } from 'astro:assets';
+import Logo from './Logo.astro';
+import MobileNav from './MobileNav.tsx';
+import logoDark from '../assets/brand/logo-dark.png';
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const mobileLogo = await getImage({ src: logoDark, width: 280, format: 'webp' });
+---
+
+<header
+  data-header
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,transform,backdrop-filter] duration-500 ease-(--ease-luxe) data-[hidden]:-translate-y-full data-[scrolled]:border-sand/80 data-[scrolled]:bg-ivory/85 data-[scrolled]:backdrop-blur-xl"
+>
+  <div class="container-x flex h-20 items-center justify-between lg:h-24">
+    <a href="/" aria-label="Frontera Capital Partners — Home" class="shrink-0">
+      <Logo class="h-12 w-auto lg:h-14" eager />
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-11 lg:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'relative py-2 text-[11px] font-semibold tracking-[0.26em] uppercase transition-colors duration-300',
+              'after:absolute after:-bottom-0.5 after:left-0 after:h-px after:bg-teal after:transition-all after:duration-500',
+              isActive(item.href)
+                ? 'text-teal after:w-full'
+                : 'text-ink/60 after:w-0 hover:text-teal hover:after:w-full',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn-primary ml-2 !py-3.5">
+        Contact <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <MobileNav
+      client:media="(max-width: 1023px)"
+      items={[...nav, { label: 'Contact', href: '/contact' }]}
+      current={path}
+      logoSrc={mobileLogo.src}
+      phone={site.phone}
+      phoneHref={site.phoneHref}
+      email={site.email}
+    />
+  </div>
+</header>
+
+<script>
+  let lastY = 0;
+  let ticking = false;
+
+  function update() {
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (!header) return;
+    const y = window.scrollY;
+    header.toggleAttribute('data-scrolled', y > 24);
+    header.toggleAttribute('data-hidden', y > 480 && y > lastY + 4);
+    if (y < lastY - 4 || y <= 480) header.removeAttribute('data-hidden');
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+  document.addEventListener('astro:page-load', () => {
+    lastY = window.scrollY;
+    update();
+  });
+</script>
